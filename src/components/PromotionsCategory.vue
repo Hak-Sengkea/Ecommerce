@@ -1,11 +1,35 @@
 <script setup>
-import { defineProps } from 'vue'
+import Promotion from './Promotion.vue';
+import { onMounted } from 'vue';
+import { defineProps,ref } from 'vue'
 import Category from '@/components/Category.vue'
+import axios from 'axios';
 
 defineProps ({
   limit: Number
 })
 
+// const categories = ref([]);
+// const promotions = ref([]);
+
+
+const getCategory = async () => {
+  try {
+    await axios.get('http://localhost:3000/api/categories')
+    categories = response.data
+    console.log(response.data)
+  } catch (error) {
+    console.error('Error fetching category',error)
+  }
+}
+
+onMounted(async()=>{
+  try {
+    getCategory();
+  } catch (error) {
+    console.error('error',error);
+  }
+})
 const categories = [
   { imgLink: 'orange', description: 'Orange Cake', amount: 14 },
   {
@@ -67,9 +91,17 @@ const categories = [
   },
 ]
 
+const promotions = [
+  {imgLink:'Vegetables' , title: 'Make Your breakfast Healthy and Easy' , btColor: 'bg-green-500'},
+  {imgLink:'Dairy' , title: 'Make Your breakfast Healthy and Easy' },
+  {imgLink:'ingredient' , title: 'Make Your breakfast Healthy and Easy' , btColor: 'bg-pink-500' , hoverColor: 'hover:bg-pink-400'},
+
+]
+
 </script>
 
 <template>
+
     <div class="grid grid-cols-5 sm:grid-cols-5 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-4 p-4"
 >
     <Category
@@ -82,4 +114,14 @@ const categories = [
       :bg="category.bg"
     />
   </div>
+
+<div class="grid sm:grid-rows-3 md:grid-rows-2 lg:grid-cols-3 p-8 gap-8">
+  <Promotion v-for="(promotion,index) in promotions"
+    :key="index"
+    :imgLink="promotion.imgLink"
+    :title="promotion.title"
+    :btColor="promotion.btColor"
+    :hoverColor="promotion.hoverColor"
+  />
+</div>
 </template>

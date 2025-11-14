@@ -1,9 +1,7 @@
 <script setup>
-import Categories from '@/components/Categories.vue';
-import Promotions from './components/Promotions.vue';
+import PromotionsCategory from './components/PromotionsCategory.vue';
 </script>
 
 <template>
-<Categories :limit="8"/>
-<Promotions/>
+<PromotionsCategory :limit="8"/>
 </template>
