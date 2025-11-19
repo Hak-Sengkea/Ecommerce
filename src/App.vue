@@ -3,5 +3,5 @@ import PromotionsCategory from './components/PromotionsCategory.vue';
 </script>
 
 <template>
-<PromotionsCategory :limit="8"/>
+<PromotionsCategory/>
 </template>
