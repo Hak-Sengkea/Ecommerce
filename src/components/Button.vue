@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-  <div :class="`w-1/4 flex justify-between items-center ${bgColor} rounded-lg gap-1 px-2 py-2`">
+  <div :class="`w-1/3 lg:w-1/2 flex justify-between items-center ${bgColor} rounded-lg gap-1 px-2 py-2`">
     <button>
       <p class="text-sm">Shop now</p>
     </button>

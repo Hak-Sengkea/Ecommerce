@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, computed } from 'vue' // Added computed import
+import { defineProps, computed } from 'vue'
 import Button from './Button.vue'
 
 const props = defineProps({
@@ -9,7 +9,7 @@ const props = defineProps({
   },
   title: {
     type: String,
-    default: 'Everyday Fresh & Clean with Our Products',
+    default: 'Make your Breakfast\nHealthy and Easy',
   },
   btColor: {
     type: String,
@@ -17,7 +17,7 @@ const props = defineProps({
   },
   bgColor: {
     type: String,
-    default: 'bg-pink-100',
+    default: 'bg-pink-500', // soft pink background similar to design
   },
   url: {
     type: String,
@@ -26,8 +26,7 @@ const props = defineProps({
 })
 
 const imgSrc = computed(() => {
-  if (!props.imgLink) return '' // Fixed: Use imgLink, not img
-  // Replace backslashes and prepend backend base URL (adjust for production)
+  if (!props.imgLink) return ''
   return `http://localhost:3000/${props.imgLink.replace(/\\/g, '/')}`
 })
 
@@ -38,22 +37,25 @@ const shopNow = () => {
 
 <template>
   <div
-    :class="`relative sm:w-full sm:h-60 w-1/6 h-auto rounded-xl overflow-hidden ${bgColor} shadow-md`"
+    :class="`flex items-center justify-between rounded-xl px-10 py-8 shadow-md ${bgColor}`"
   >
-    <!-- Image -->
-    <img v-if="imgSrc" :src="imgSrc" alt="Promotion Image" class="w-full h-full object-cover" />
-
-    <!-- Gradient overlay for better text visibility (adjust opacity/colors as needed) -->
-    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black opacity-40"></div>
-
-    <!-- Text + Button -->
-    <div class="absolute bottom-6 left-6 py-4 z-10">
-      <!-- Removed text-white; added z-10 for layering -->
-      <p class="w-2/3 sm:text-2xl text-gray-100 text-xl font-semibold leading-tight mb-10">
-        <!-- Changed to light text for contrast on dark gradient -->
+    <!-- LEFT TEXT SECTION -->
+    <div class="w-1/2">
+      <p class="text-2xl font-semibold text-gray-800 leading-snug whitespace-pre-line mb-6">
         {{ props.title }}
       </p>
-      <Button @click="shopNow" :bgColor="props.btColor" />
+
+      <Button @click="shopNow" :bgColor="props.btColor" text="Shop Now" />
+    </div>
+
+    <!-- RIGHT IMAGE SECTION -->
+    <div class="w-1/2 flex justify-end">
+      <img
+        v-if="imgSrc"
+        :src="imgSrc"
+        alt="Promotion Image"
+        class="h-56 object-contain drop-shadow-md"
+      />
     </div>
   </div>
 </template>

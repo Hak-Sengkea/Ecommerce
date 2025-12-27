@@ -1,13 +1,13 @@
-import Category from '@/components/Category.vue'
+import HomeView from '@/views/HomeView.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/category',
-      name: 'category',
-      coponent: Category
+      path: '/',
+      name: 'Home',
+      component: HomeView
     }
   ],
 })

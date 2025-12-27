@@ -1,7 +1,7 @@
 <script setup>
-import PromotionsCategory from './components/PromotionsCategory.vue';
+import { RouterView } from 'vue-router' 
 </script>
 
 <template>
-<PromotionsCategory/>
+<RouterView/>
 </template>
