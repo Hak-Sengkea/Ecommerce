@@ -45,4 +45,21 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function author()
+{
+    return $this->hasOne(\App\Models\Author::class, 'user_id');
+}
+
+public function audiences()
+{
+    return $this->hasMany(\App\Models\Audience::class, 'user_id');
+}
+
+// (8) user wrote many comments
+public function comments()
+{
+    return $this->hasMany(\App\Models\Comment::class, 'user_id');
+}
+
 }
